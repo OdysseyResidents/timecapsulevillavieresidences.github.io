@@ -1,3 +1,4 @@
+
 name: Publish Villa Vie Time Capsule
 
 on:
@@ -11,21 +12,26 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Configure Pages
+      - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Assemble archive
+      - name: Download original archive
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p site
-          cat archive_parts/part_* > site/VillaVie.wacz
-          cp index.html site/index.html
-          if [ -d viewer ]; then
-            cp -R viewer site/viewer
-          fi
+          gh release download v1.0 \
+            --pattern "*.wacz" \
+            --dir site
+          mv site/*.wacz site/VillaVie.wacz
+
+      - name: Copy website entrance
+        run: cp index.html site/index.html
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
@@ -38,6 +44,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
     steps:
       - name: Publish website
         id: deployment
