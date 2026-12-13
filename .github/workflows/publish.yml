@@ -30,7 +30,13 @@ jobs:
             --dir site
           mv site/*.wacz site/VillaVie.wacz
 
-      - name: Copy website entrance
+      - name: Install archive viewer
+        run: |
+          mkdir -p site/replay
+          curl -fL --retry 3 https://cdn.jsdelivr.net/npm/replaywebpage@2.5.7/ui.js -o site/ui.js
+          curl -fL --retry 3 https://cdn.jsdelivr.net/npm/replaywebpage@2.5.7/sw.js -o site/replay/sw.js
+
+      - name: Copy website
         run: cp index.html site/index.html
 
       - name: Upload website
