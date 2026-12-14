@@ -38,7 +38,7 @@ jobs:
 
       - name: Copy website
         run: cp index.html site/index.html
-cp OdysseyDeckPlans.html site/OdysseyDeckPlans.html
+             cp OdysseyDeckPlans.html site/OdysseyDeckPlans.html
        
 
       - name: Upload website
