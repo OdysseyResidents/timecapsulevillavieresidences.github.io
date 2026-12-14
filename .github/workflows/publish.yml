@@ -37,8 +37,9 @@ jobs:
           curl -fL --retry 3 https://cdn.jsdelivr.net/npm/replaywebpage@2.5.7/sw.js -o site/replay/sw.js
 
       - name: Copy website
-        run: cp index.html site/index.html
-             cp OdysseyDeckPlans.html site/OdysseyDeckPlans.html
+        run: |
+          cp index.html site/index.html
+          cp OdysseyDeckPlans.html site/OdysseyDeckPlans.html
        
 
       - name: Upload website
