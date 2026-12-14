@@ -28,7 +28,7 @@ jobs:
           gh release download v2.0 \
             --pattern "*.wacz" \
             --dir site
-          mv site/*.wacz site/VillaVie.wacz
+          mv site/*.wacz site/VillaVieV2.wacz
 
       - name: Install archive viewer
         run: |
